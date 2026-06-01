@@ -1,0 +1,130 @@
+25bcs140@mepcolinux py10]$cat count.py
+f = open("demo.txt", "w+")
+f.write("Hii welcome to python\n")
+f.write("thank you\n")
+f.seek(0)
+v = 0
+li = 0
+data = f.read()
+ch = len(data)
+words = len(data.split())
+for i in data:
+    if i == '\n':
+        li = li + 1
+if len(data) > 0:
+    li = li + 1
+for i in data:
+    if i.isalpha():
+        if i in ['A','E','I','O','U','a','e','i','o','u']:
+            v = v + 1
+print("No of characters:", ch)
+print("No of lines:", li)
+print("No of words:", words)
+print("No of vowels:", v)
+f.close()
+
+[25bcs140@mepcolinux py10]$python3 count.py
+No of characters: 32
+No of lines: 3
+No of words: 6
+No of vowels: 10
+[25bcs140@mepcolinux py10]$cat zip.py
+from zipfile import *
+f1=open("file1.txt","w")
+f1.write("hii welcome")
+f1.close()
+f2=open("file2.txt","w")
+f2.write("python")
+f2.close()
+f3=open("file3.txt","w")
+f3.write("thank you")
+f3.close()
+z=ZipFile("files.zip","w")
+z.write("file1.txt")
+z.write("file2.txt")
+z.write("file3.txt")
+z.close()
+print("zipping completed")
+z=ZipFile("files.zip","r")
+for i in z.namelist():
+        print("\nfile name:",i)
+        f=open(i,"r")
+        print("file data:",f.read(),end='')
+        f.close()
+        print()
+z.close()
+print("\nunzipping completed")
+[25bcs140@mepcolinux py10]$python3 zip.py
+zipping completed
+
+file name: file1.txt
+file data: hii welcome
+
+file name: file2.txt
+file data: python
+
+file name: file3.txt
+file data: thank you
+
+unzipping completed
+[25bcs140@mepcolinux py10]$cat rev.py
+f=open("d2.txt","w+")
+f.write("hii welcome")
+f.seek(0)
+data=f.read()
+print("Original data",data)
+rev=data[::-1]
+f2=open("d2rev.txt","w")
+f2.write(rev)
+print("Reversed data:",rev)
+f.close()
+f2.close()
+
+[25bcs140@mepcolinux py10]$python3 rev.py
+Original data hii welcome
+Reversed data: emoclew iih
+[25bcs140@mepcolinux py10]$cat emp.py
+import csv
+def tot(b):
+        da=0.40*b
+        hra=0.20*b
+        total=b+hra+da
+        return total
+f=open("d2.csv","w+",newline="")
+w=csv.writer(f)
+w.writerow(["emp_id","name","basicpay"])
+n=int(input("enter no of employees:"))
+for i in range(n):
+        id=input("enter emp id:")
+        na=input("enter name:")
+        bp=int(input("enter basicpay:"))
+        w.writerow([id,na,bp])
+f.seek(0)
+r=csv.reader(f)
+next(r)
+for i in r:
+        emp_id=i[0]
+        emp_na=i[1]
+        sal=float(i[2])
+        total=tot(sal)
+        print("emp id:",emp_id,"\nemp name:",emp_na,"\nemp sal:",sal,"\ntotal sa
+lary",total)
+        print()
+f.close()
+[25bcs140@mepcolinux py10]$python3 emp.py
+enter no of employees:2
+enter emp id:12
+enter name:jeya
+enter basicpay:50000
+enter emp id:132
+enter name:shree
+enter basicpay:40000
+emp id: 12
+emp name: jeya
+emp sal: 50000.0
+total salary 80000.0
+
+emp id: 132
+emp name: shree
+emp sal: 40000.0
+total salary 64000.0
